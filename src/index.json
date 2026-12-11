@@ -13,5 +13,17 @@
   "bracketSameLine": true,
   "arrowParens": "avoid",
   "proseWrap": "always",
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": [
+        ".commitlintrc",
+        ".multi-releaserc",
+        ".prettierrc",
+        ".releaserc",
+        ".swcrc"
+      ],
+      "options": { "parser": "json" }
+    }
+  ]
 }

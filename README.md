@@ -48,9 +48,23 @@ In your your `.prettierrc`:
   "bracketSameLine": true,
   "arrowParens": "avoid",
   "proseWrap": "always",
-  "endOfLine": "lf"
+  "endOfLine": "lf",
+  "overrides": [
+    {
+      "files": [
+        ".commitlintrc",
+        ".multi-releaserc",
+        ".prettierrc",
+        ".releaserc",
+        ".swcrc"
+      ],
+      "options": { "parser": "json" }
+    }
+  ]
 }
 ```
+
+Without the override, Prettier reads `.*rc` files as YAML, which adds a trailing comma to a multi-line object. It also skips `.commitlintrc` and `.multi-releaserc`.
 
 ## License
 
