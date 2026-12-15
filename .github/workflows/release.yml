@@ -36,6 +36,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # Else git pushes with the job's read-only token in place of the
+          # release app's, and GitHub answers 403
+          persist-credentials: false
 
       - name: Setup node_modules
         uses: asd-xiv/github-actions/setup-node-modules@v1
